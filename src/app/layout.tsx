@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { ThemeProvider } from '@/components/common/ThemeProvider';
+import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { AuthProvider } from '@/context/AuthContext';
 import { CategoryProvider } from '@/context/CategoryContext';
-import PublicChrome from '@/components/common/PublicChrome';
+import PublicChrome from '@/components/layout/PublicChrome';
 
 export const viewport: Viewport = {
   width: 'device-width',

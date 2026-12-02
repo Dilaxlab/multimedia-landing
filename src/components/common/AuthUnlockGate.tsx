@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Lock, ShieldAlert } from 'lucide-react';
 import { ApiError } from '@/services/api';
+import { Button } from '@/components/ui';
 
 interface AuthUnlockGateProps {
   title?: string;
@@ -66,20 +67,14 @@ export default function AuthUnlockGate({
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {!isForbidden && (
-              <Link
-                href={loginHref}
-                className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-on-surface text-surface dark:bg-[#f5f3ee] dark:text-[#111114] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
-              >
+              <Button variant="primary" size="md" href={loginHref}>
                 <span>Sign In to Unlock</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </Button>
             )}
-            <Link
-              href="/"
-              className="inline-flex items-center min-h-[42px] px-4 py-2.5 border border-outline-variant/50 dark:border-white/20 text-xs sm:text-sm font-medium text-on-surface dark:text-neutral-200 hover:border-[#8c5d12] dark:hover:border-[#d4af37] transition-colors"
-            >
+            <Button variant="secondary" size="md" href="/">
               Return to Public Teaser
-            </Link>
+            </Button>
           </div>
         </div>
       </div>

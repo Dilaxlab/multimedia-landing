@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui';
 
 export interface PlinthFeaturedAsset {
   id: string;
@@ -94,20 +95,14 @@ export function MuseumPlinthHero({
             )}
 
             <div className="mt-7 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link
-                href={primaryCta.href}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 bg-on-surface text-surface dark:bg-[#f5f3ee] dark:text-[#111114] text-sm font-medium hover:opacity-90 transition-opacity"
-              >
+              <Button variant="primary" size="lg" href={primaryCta.href}>
                 <span>{primaryCta.label}</span>
                 <ArrowDown className="w-4 h-4 shrink-0" />
-              </Link>
+              </Button>
 
-              <Link
-                href={secondaryCta.href}
-                className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-outline-variant/60 dark:border-white/20 hover:border-on-surface/50 dark:hover:border-white/40 text-sm font-medium text-on-surface dark:text-neutral-200 transition-colors"
-              >
+              <Button variant="secondary" size="lg" href={secondaryCta.href}>
                 <span>{secondaryCta.label}</span>
-              </Link>
+              </Button>
             </div>
           </div>
 

@@ -7,6 +7,7 @@ import { ArrowLeft, KeyRound, Lock, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ApiError, getApiBaseUrl } from '@/services/api';
 import { loginSchema } from '@/services/authService';
+import { Button, Input } from '@/components/ui';
 
 const LOCAL_TEST_PROFILES = [
   { role: 'Super Admin', email: 'admin@heritagearchive.org', pass: 'Admin@123', scope: 'Full RBAC & CMS' },
@@ -126,7 +127,7 @@ function LoginFormContent() {
               >
                 Institutional Email
               </label>
-              <input
+              <Input
                 id="login-email"
                 type="email"
                 required
@@ -134,7 +135,6 @@ function LoginFormContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="curator@heritagearchive.org"
-                className="w-full min-h-[44px] px-3.5 py-2 bg-surface dark:bg-[#09090b] border border-outline-variant/50 dark:border-white/15 focus:border-[#8c5d12] dark:focus:border-[#d4af37] text-sm text-on-surface dark:text-white focus:outline-none"
               />
             </div>
 
@@ -153,7 +153,7 @@ function LoginFormContent() {
                   Forgot password?
                 </Link>
               </div>
-              <input
+              <Input
                 id="login-password"
                 type="password"
                 required
@@ -161,7 +161,6 @@ function LoginFormContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full min-h-[44px] px-3.5 py-2 bg-surface dark:bg-[#09090b] border border-outline-variant/50 dark:border-white/15 focus:border-[#8c5d12] dark:focus:border-[#d4af37] text-sm text-on-surface dark:text-white focus:outline-none"
               />
             </div>
 
@@ -175,14 +174,16 @@ function LoginFormContent() {
               <span>Keep Sanctum session active on this device</span>
             </label>
 
-            <button
+            <Button
               type="submit"
+              variant="primary"
+              size="lg"
+              fullWidth
               disabled={submitting}
-              className="w-full min-h-[44px] px-5 py-2.5 bg-on-surface text-surface dark:bg-[#f5f3ee] dark:text-[#111114] text-sm font-medium inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
             >
               <KeyRound className="w-4 h-4" />
-              <span>{submitting ? 'Verifying Sanctum Token...' : 'Sign In & Unlock Archive'}</span>
-            </button>
+              <span>{submitting ? 'Verifying Session...' : 'Sign In & Unlock Archive'}</span>
+            </Button>
           </form>
 
          

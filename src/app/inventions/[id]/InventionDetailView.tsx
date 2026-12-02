@@ -347,6 +347,46 @@ export default function InventionDetailView({ assetId }: InventionDetailViewProp
               </strong>
             </p>
 
+            {/* Clickable Multi-Theme & Multi-Category Pills (Sideways Discovery) */}
+            {((asset.themes && asset.themes.length > 0) ||
+              (asset.categories && asset.categories.length > 0)) && (
+              <div className="mt-4 flex flex-col gap-2">
+                {asset.themes && asset.themes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant dark:text-neutral-400 mr-1">
+                      Themes:
+                    </span>
+                    {asset.themes.map((t) => (
+                      <Link
+                        key={t.slug}
+                        href={`/themes/${t.slug}`}
+                        className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#8c5d12]/10 dark:bg-[#d4af37]/15 text-[#8c5d12] dark:text-[#f2ca50] border border-[#8c5d12]/30 dark:border-[#d4af37]/35 hover:bg-[#8c5d12]/20 dark:hover:bg-[#d4af37]/25 transition-colors"
+                      >
+                        {t.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {asset.categories && asset.categories.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant dark:text-neutral-400 mr-1">
+                      Categories:
+                    </span>
+                    {asset.categories.map((c) => (
+                      <Link
+                        key={c.slug}
+                        href={`/categories/${c.slug}`}
+                        className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low dark:bg-white/[0.06] text-on-surface dark:text-neutral-200 border border-outline-variant/45 dark:border-white/15 hover:border-[#8c5d12] dark:hover:border-[#d4af37] hover:text-[#8c5d12] dark:hover:text-[#d4af37] transition-colors"
+                      >
+                        {c.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {(asset.educational_summary || asset.child_friendly_summary) && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {(['curatorial', 'educational', 'child'] as const).map((m) => (

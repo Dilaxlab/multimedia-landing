@@ -13,6 +13,7 @@ import AssetCollection from '@/components/sections/AssetCollection';
 import SpatialGallery from '@/components/sections/SpatialGallery';
 import VideoGallery from '@/components/sections/VideoGallery';
 import MuseumWayfinding from '@/components/common/MuseumWayfinding';
+import { Button } from '@/components/ui';
 import { MuseumPlinthHero } from '@/components/sections/MuseumPlinthHero';
 import AuthUnlockGate from '@/components/common/AuthUnlockGate';
 
@@ -332,12 +333,14 @@ export default function CategorySlugViewClient({
             <div />
           )}
 
-          <Link
+          <Button
+            variant="secondary"
+            size="md"
             href={theme ? `/themes/${theme.slug}` : '/#themes'}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-outline-variant/50 dark:border-white/15 hover:border-on-surface/50 dark:hover:border-white/35 text-xs sm:text-sm font-medium text-on-surface dark:text-neutral-200 transition-colors shrink-0"
+            className="shrink-0"
           >
             {theme ? `All Categories in ${theme.title}` : 'All Themes'}
-          </Link>
+          </Button>
 
           {nextCat ? (
             <Link

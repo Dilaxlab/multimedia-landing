@@ -9,6 +9,46 @@ interface RouteContext {
   params: Promise<{ slug?: string[] }>;
 }
 
+function enrichAssetTaxonomy<
+  T extends {
+    primary_category_id?: string | null;
+    category?: string;
+    asset_category_contexts?: { category_id: string }[];
+  },
+>(asset: T, db: ReturnType<typeof getDb>) {
+  const matchedCats = db.categories.filter(
+    (c) =>
+      asset.primary_category_id === c.id ||
+      (c.code && asset.category === c.code) ||
+      Boolean(
+        asset.asset_category_contexts?.some((ctx) => ctx.category_id === c.id)
+      )
+  );
+
+  const uniqueCats = Array.from(
+    new Map(matchedCats.map((c) => [c.id, c])).values()
+  ).sort((a, b) => (a.category_slot ?? 0) - (b.category_slot ?? 0));
+
+  const themeIds = new Set(uniqueCats.map((c) => c.theme_id).filter(Boolean));
+  const uniqueThemes = db.themes
+    .filter((t) => themeIds.has(t.id))
+    .sort((a, b) => (a.theme_slot ?? 0) - (b.theme_slot ?? 0));
+
+  return {
+    ...asset,
+    themes: uniqueThemes.map((t) => ({
+      id: String(t.id),
+      slug: t.slug,
+      title: t.title || t.slug,
+    })),
+    categories: uniqueCats.map((c) => ({
+      id: String(c.id),
+      slug: c.slug,
+      name: c.name,
+    })),
+  };
+}
+
 export async function GET(request: Request, context: RouteContext) {
   const auth = requireAuth(request);
   if (auth instanceof NextResponse) return auth;
@@ -102,7 +142,7 @@ export async function GET(request: Request, context: RouteContext) {
       );
     }
 
-    return NextResponse.json(rows);
+    return NextResponse.json(rows.map((row) => enrichAssetTaxonomy(row, db)));
   }
 
   const assetKey = decodeURIComponent(slug[0]).toLowerCase();
@@ -136,7 +176,7 @@ export async function GET(request: Request, context: RouteContext) {
     .map(({ file_url: _omit, ...safeMedia }) => safeMedia);
 
   return NextResponse.json({
-    ...asset,
+    ...enrichAssetTaxonomy(asset, db),
     asset_media: attachedMedia,
   });
 }

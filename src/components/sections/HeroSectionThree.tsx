@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
   ScrollText,
 } from 'lucide-react';
+import { Button } from '@/components/ui';
 
 export type HeroThreePerspective = 'tilted' | 'wall' | 'tunnel' | 'flat';
 export type HeroThreeDirection = 'alternate' | 'up' | 'down';
@@ -494,24 +495,25 @@ export default function HeroSectionThree({
           {subtitle}
         </p>
 
-        {/* Primary & Secondary CTAs (Touch-Safe on Mobile) */}
+        {/* Primary & Secondary CTAs (Unified Button System) */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-7 sm:mb-8">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="lg"
             onClick={handlePrimaryClick}
-            className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 bg-on-surface hover:opacity-90 dark:bg-[#f5f3ee] dark:hover:bg-white text-surface dark:text-[#09090b] text-sm font-semibold leading-none transition-opacity cursor-pointer"
+            className="group"
           >
             <span>{primaryCtaLabel}</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
-          </button>
+          </Button>
 
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="lg"
             onClick={handleSecondaryClick}
-            className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-outline-variant/60 dark:border-white/20 hover:border-on-surface/50 dark:hover:border-white/40 text-on-surface dark:text-[#f5f3ee] text-sm font-medium leading-none transition-colors cursor-pointer"
           >
             {secondaryCtaLabel}
-          </button>
+          </Button>
         </div>
 
         {/* Interactive Format Filter Bar */}

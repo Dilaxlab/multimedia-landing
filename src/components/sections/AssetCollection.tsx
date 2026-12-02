@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Search, SearchX, X } from 'lucide-react';
 import { HistoricalAsset, CategoryFilterType } from '@/types/asset';
 import AssetCard from '@/components/cards/AssetCard';
+import { Button, Input, SectionHeader } from '@/components/ui';
 
 interface AssetCollectionProps {
   assets: HistoricalAsset[];
@@ -95,40 +96,36 @@ export default function AssetCollection({
       className="scroll-mt-24 w-full py-8 sm:py-14 bg-surface dark:bg-[#050505] text-on-surface"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Clean Editorial Header + Direct Inline Search */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 sm:pb-8 border-b border-outline-variant/40 dark:border-white/10 mb-8">
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-[clamp(24px,3vw,38px)] font-semibold tracking-[-0.02em] leading-[1.15] text-on-surface dark:text-white">
-              Inventions in This Category
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-on-surface-variant dark:text-neutral-300 leading-relaxed">
-              Showing {displayedAssets.length} of {filteredAssets.length}{' '}
-              {filteredAssets.length === 1 ? 'record' : 'records'}. Select any invention to inspect its 2D plate, story, book, 3D model, and video.
-            </p>
-          </div>
-
-          <div className="relative w-full lg:w-80 shrink-0">
-            <Search className="w-4 h-4 text-on-surface-variant dark:text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={effectiveSearch}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter by title, inventor, or patent..."
-              aria-label="Filter inventions in this category"
-              className="w-full min-h-[44px] pl-10 pr-10 py-2 bg-surface-container-lowest dark:bg-[#111114] border border-outline-variant/50 dark:border-white/15 focus:border-[#8c5d12] dark:focus:border-[#d4af37] text-sm text-on-surface dark:text-white placeholder:text-on-surface-variant/65 dark:placeholder:text-neutral-500 focus:outline-none transition-colors"
-            />
-            {effectiveSearch && (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label="Clear filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface dark:text-neutral-400 dark:hover:text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        </div>
+        <SectionHeader
+          title="Inventions in This Category"
+          subtitle={`Showing ${displayedAssets.length} of ${filteredAssets.length} ${
+            filteredAssets.length === 1 ? 'record' : 'records'
+          }. Select any invention to inspect its 2D plate, story, book, 3D model, and video.`}
+          rightSlot={
+            <div className="w-full lg:w-80">
+              <Input
+                type="text"
+                value={effectiveSearch}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter by title, inventor, or patent..."
+                aria-label="Filter inventions in this category"
+                leadingIcon={<Search className="w-4 h-4" />}
+                trailingSlot={
+                  effectiveSearch ? (
+                    <button
+                      type="button"
+                      onClick={() => setSearch('')}
+                      aria-label="Clear filter"
+                      className="w-8 h-8 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface dark:text-neutral-400 dark:hover:text-white cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  ) : null
+                }
+              />
+            </div>
+          }
+        />
 
         {/* Asset Cards Grid */}
         {filteredAssets.length === 0 ? (
@@ -141,13 +138,14 @@ export default function AssetCollection({
               No records match &ldquo;{effectiveSearch}&rdquo; in this category.
             </p>
             {effectiveSearch && (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="md"
                 onClick={() => setSearch('')}
-                className="mt-4 inline-flex items-center justify-center min-h-[44px] px-5 py-2 border border-outline-variant/50 dark:border-white/20 text-sm font-medium text-on-surface dark:text-white hover:border-[#8c5d12] dark:hover:border-[#d4af37] transition-colors cursor-pointer"
+                className="mt-4"
               >
                 Show all {baseAssets.length} records
-              </button>
+              </Button>
             )}
           </div>
         ) : (
@@ -166,13 +164,9 @@ export default function AssetCollection({
         {/* Load more control + automatic observer sentinel */}
         {hasMore && (
           <div ref={observerTargetRef} className="pt-10 flex items-center justify-center">
-            <button
-              type="button"
-              onClick={loadMoreCards}
-              className="min-h-[44px] px-6 py-2.5 border border-outline-variant/50 dark:border-white/15 text-sm font-medium text-on-surface dark:text-neutral-200 hover:border-[#8c5d12] dark:hover:border-[#d4af37] transition-colors cursor-pointer"
-            >
+            <Button variant="secondary" size="md" onClick={loadMoreCards}>
               Load more records ({filteredAssets.length - displayedAssets.length} remaining)
-            </button>
+            </Button>
           </div>
         )}
       </div>

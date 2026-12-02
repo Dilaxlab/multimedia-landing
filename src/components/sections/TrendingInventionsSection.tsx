@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Lock } from 'lucide-react';
+import { SectionHeader } from '@/components/ui';
 
 export interface FeaturedSpecimen {
   id: string;
@@ -36,25 +37,22 @@ export default function TrendingInventionsSection({
       className="scroll-mt-24 w-full bg-surface-container-low/50 dark:bg-[#0b0b0e] border-t border-outline-variant/40 dark:border-white/10 py-12 sm:py-20 px-4 sm:px-8"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-outline-variant/40 dark:border-white/10 mb-8 sm:mb-10">
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-[clamp(26px,3.2vw,40px)] font-semibold tracking-[-0.02em] leading-[1.15] text-on-surface dark:text-white">
-              {title}
-            </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-on-surface-variant dark:text-neutral-300 leading-relaxed">
-              {subtitle}
-            </p>
-          </div>
-          <Link
-            href={lockedTeaser ? '/login?next=/' : '/#themes'}
-            className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#8c5d12] dark:text-[#d4af37] hover:underline shrink-0"
-          >
-            <span>
-              {lockedTeaser ? 'Sign in to unlock archive' : 'View all by theme'}
-            </span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        <SectionHeader
+          title={title}
+          subtitle={subtitle}
+          className="mb-8 sm:mb-10"
+          rightSlot={
+            <Link
+              href={lockedTeaser ? '/login?next=/' : '/#themes'}
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#8c5d12] dark:text-[#d4af37] hover:underline"
+            >
+              <span>
+                {lockedTeaser ? 'Sign in to unlock archive' : 'View all by theme'}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          }
+        />
 
         {lockedTeaser ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

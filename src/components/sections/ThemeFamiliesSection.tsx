@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Lock } from 'lucide-react';
 import { THEME_FAMILIES } from '@/data/taxonomy';
 import { ThemeRecord } from '@/types/taxonomy';
 import MuseumWayfinding from '@/components/common/MuseumWayfinding';
+import { Button, SectionHeader } from '@/components/ui';
 
 interface ThemeDirectoryItem {
   number: string;
@@ -83,19 +84,16 @@ export default function ThemeFamiliesSection({
       className="scroll-mt-24 w-full bg-surface dark:bg-[#050505] border-t border-outline-variant/40 dark:border-white/10 py-12 sm:py-20 px-4 sm:px-8"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-outline-variant/40 dark:border-white/10 mb-6">
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-[clamp(26px,3.2vw,40px)] font-semibold tracking-[-0.02em] leading-[1.15] text-on-surface dark:text-white">
-              {title}
-            </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-on-surface-variant dark:text-neutral-300 leading-relaxed">
-              {subtitle}
+        <SectionHeader
+          title={title}
+          subtitle={subtitle}
+          className="mb-6"
+          rightSlot={
+            <p className="text-xs sm:text-sm font-mono text-on-surface-variant dark:text-neutral-400">
+              10 Themes · 50 Categories · 150 Taglines
             </p>
-          </div>
-          <p className="text-xs sm:text-sm font-mono text-on-surface-variant dark:text-neutral-400 shrink-0">
-            10 Themes · 50 Categories · 150 Taglines
-          </p>
-        </div>
+          }
+        />
 
         <MuseumWayfinding step={1} />
 
@@ -202,13 +200,14 @@ export default function ThemeFamiliesSection({
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-outline-variant/30 dark:border-white/10">
-                  <Link
+                  <Button
+                    variant="primary"
+                    size="md"
                     href={
                       lockedTeaser
                         ? `/login?next=${encodeURIComponent(`/themes/${activeTheme.slug}`)}`
                         : `/themes/${activeTheme.slug}`
                     }
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-on-surface text-surface dark:bg-[#f5f3ee] dark:text-[#111114] text-sm font-medium hover:opacity-90 transition-opacity"
                   >
                     <span>
                       {lockedTeaser
@@ -216,7 +215,7 @@ export default function ThemeFamiliesSection({
                         : `Explore ${activeTheme.title}`}
                     </span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -272,17 +271,20 @@ export default function ThemeFamiliesSection({
                       {theme.description}
                     </p>
 
-                    <Link
+                    <Button
+                      variant="primary"
+                      size="md"
+                      fullWidth
+                      className="sm:w-auto"
                       href={
                         lockedTeaser
                           ? `/login?next=${encodeURIComponent(`/themes/${theme.slug}`)}`
                           : `/themes/${theme.slug}`
                       }
-                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-on-surface text-surface dark:bg-[#f5f3ee] dark:text-[#111114] text-sm font-medium"
                     >
                       <span>{lockedTeaser ? 'Sign In to Open' : 'Open Theme Page'}</span>
                       <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    </Button>
                   </div>
                 )}
               </div>

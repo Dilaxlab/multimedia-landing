@@ -24,7 +24,7 @@ import {
   User as UserIcon,
   X,
 } from 'lucide-react';
-import { useTheme } from '@/components/common/ThemeProvider';
+import { useTheme } from '@/components/layout/ThemeProvider';
 import { useCategory } from '@/context/CategoryContext';
 import { useAuth } from '@/context/AuthContext';
 import { assetService } from '@/services/assetService';

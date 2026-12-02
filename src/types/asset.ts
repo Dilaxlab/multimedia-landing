@@ -203,6 +203,8 @@ export interface HistoricalAsset {
   category: CategoryFilterType;
   categoryLabel: string;
   badge: string;
+  themes?: { id: string; slug: string; title: string }[];
+  categories?: { id: string; slug: string; name: string }[];
 
   // Images & Dossier content
   image: string;
